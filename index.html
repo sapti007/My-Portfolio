@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saptarshi Goswami | Portfolio</title>
+
+  <!-- Fonts: These match the existing elegant portfolio style. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Theme: Change these color values if you want a different look later. */
+    :root {
+      --green: #39d353;
+      --green-soft: rgba(57, 211, 83, 0.12);
+      --green-line: rgba(57, 211, 83, 0.28);
+      --dark: #070907;
+      --dark-2: #0d100d;
+      --card: #111611;
+      --card-2: #171d17;
+      --text: #f3f7f2;
+      --muted: #a4aaa3;
+      --line: rgba(255, 255, 255, 0.09);
+      --shadow: 0 26px 90px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Reset: Removes default browser spacing. */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Inter", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(57, 211, 83, 0.16), transparent 28rem),
+        radial-gradient(circle at 88% 30%, rgba(57, 211, 83, 0.08), transparent 22rem),
+        linear-gradient(135deg, #050605 0%, var(--dark) 45%, #101610 100%);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Layout: Keeps every section aligned neatly. */
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Navigation: Fixed top menu for quick movement. */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px min(5vw, 60px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 9, 7, 0.82);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-logo {
+      font-family: "Playfair Display", serif;
+      color: var(--green);
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green);
+    }
+
+    /* Hero: First impression of the page. */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+      min-height: 100vh;
+      padding: 132px 0 78px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.05;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-top: 22px;
+      font-size: clamp(3.3rem, 8vw, 7.7rem);
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .accent {
+      color: var(--green);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--green-line);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #020602;
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    .btn-outline {
+      color: var(--green);
+      background: rgba(57, 211, 83, 0.04);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    /* Photo panel: Replace profile.jpg with your own photo beside this file. */
+    .portrait-panel {
+      position: relative;
+      border: 1px solid var(--green-line);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(57, 211, 83, 0.12), rgba(17, 22, 17, 0.92));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .portrait-panel::before {
+      content: "DWARKA / DELHI";
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      padding: 8px 12px;
+      border: 1px solid var(--green-line);
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(0, 0, 0, 0.46);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+
+    .portrait-panel img {
+      width: 100%;
+      height: min(68vh, 560px);
+      min-height: 420px;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(0.95) contrast(1.05);
+    }
+
+    .portrait-fallback {
+      display: grid;
+      place-items: center;
+      height: min(68vh, 560px);
+      min-height: 420px;
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(57, 211, 83, 0.16), transparent),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 14px);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      background: rgba(7, 9, 7, 0.76);
+      backdrop-filter: blur(14px);
+    }
+
+    .portrait-caption strong {
+      display: block;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .portrait-caption span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Sections: Shared spacing and headings. */
+    section {
+      padding: 96px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      margin-top: 14px;
+      font-size: clamp(2.2rem, 4.8vw, 4.5rem);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    /* About: Your background, location, and academic journey. */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .about-card,
+    .timeline-card,
+    .interest-card,
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(17, 22, 17, 0.78);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.24);
+    }
+
+    .about-card {
+      display: grid;
+      gap: 18px;
+      padding: 22px;
+    }
+
+    .about-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--green-line);
+      background: var(--dark-2);
+    }
+
+    .about-image-fallback {
+      display: none;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      padding: 24px;
+      border: 1px solid var(--green-line);
+      border-radius: 8px;
+      color: var(--muted);
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(57, 211, 83, 0.15), transparent),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 14px),
+        var(--card-2);
+    }
+
+    .about-image-fallback strong {
+      color: var(--green);
+    }
+
+    .about-card h3 {
+      color: var(--green);
+      font-size: 1.7rem;
+    }
+
+    .about-card p {
+      color: var(--muted);
+    }
+
+    .identity-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border: 1px solid var(--green-line);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--green-soft);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .timeline-card {
+      padding: 28px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 28px 28px;
+      border-left: 1px solid var(--green-line);
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 8px rgba(57, 211, 83, 0.11);
+    }
+
+    .timeline-item span {
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3 {
+      margin-top: 8px;
+      font-size: 1.45rem;
+    }
+
+    .timeline-item p {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    /* College highlights: Event and competition cards from university life. */
+    .college-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .highlight-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(57, 211, 83, 0.12), transparent),
+        rgba(17, 22, 17, 0.82);
+    }
+
+    .highlight-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--green);
+    }
+
+    .highlight-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      filter: brightness(0.82) saturate(0.95);
+    }
+
+    .highlight-card .image-fallback {
+      min-height: 260px;
+    }
+
+    .highlight-copy {
+      padding: 24px;
+    }
+
+    .highlight-card span {
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .highlight-card h3 {
+      margin-top: 10px;
+      font-size: 1.45rem;
+    }
+
+    .highlight-card p {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    /* Skills: Short readable strengths. */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-pill {
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #dce6dc;
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 800;
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      color: var(--green);
+      border-color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    /* Interests: Visual section for cricket, biking, photography, and movies. */
+    .interests-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .interest-card {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    .interest-card.large {
+      grid-column: span 6;
+    }
+
+    .interest-card.medium {
+      grid-column: span 4;
+    }
+
+    .interest-card.text-only {
+      display: flex;
+      align-items: end;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(57, 211, 83, 0.14), transparent),
+        var(--card);
+    }
+
+    .interest-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      filter: brightness(0.72) saturate(0.92);
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    .image-fallback {
+      display: none;
+      place-items: center;
+      width: 100%;
+      min-height: 360px;
+      padding: 26px;
+      color: var(--muted);
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(57, 211, 83, 0.15), transparent),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 14px),
+        var(--card-2);
+    }
+
+    .image-fallback strong {
+      color: var(--green);
+    }
+
+    .interest-card:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.88) saturate(1.04);
+    }
+
+    .interest-content {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 80px 24px 24px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    }
+
+    .interest-card.text-only .interest-content {
+      position: static;
+      padding: 0;
+      background: none;
+    }
+
+    .interest-content span {
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .interest-content h3 {
+      margin-top: 8px;
+      font-size: 1.8rem;
+    }
+
+    .interest-content p {
+      margin-top: 10px;
+      color: #d4ddd2;
+      font-size: 0.96rem;
+    }
+
+    .caption {
+      display: inline-flex;
+      margin-top: 14px;
+      padding: 8px 11px;
+      border-left: 3px solid var(--green);
+      color: #fff;
+      background: rgba(0, 0, 0, 0.48);
+      font-family: "Playfair Display", serif;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    /* Story galleries: Smaller photo-and-text tiles under a main interest card. */
+    .story-gallery {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 4px 0 22px;
+    }
+
+    .story-tile {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(17, 22, 17, 0.82);
+    }
+
+    .story-tile img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      filter: brightness(0.82) saturate(0.94);
+    }
+
+    .story-tile .image-fallback {
+      min-height: 220px;
+    }
+
+    .story-copy {
+      padding: 18px;
+    }
+
+    .story-copy span {
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .story-copy h4 {
+      margin-top: 8px;
+      color: #fff;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .story-copy p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact: Email and form area. */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+    }
+
+    .contact-card {
+      padding: 28px;
+    }
+
+    .contact-card h3 {
+      color: var(--green);
+      font-size: 1.8rem;
+    }
+
+    .contact-card p {
+      margin-top: 14px;
+      color: var(--muted);
+    }
+
+    .email-link {
+      display: inline-flex;
+      margin-top: 22px;
+      padding: 13px 16px;
+      border: 1px solid var(--green-line);
+      border-radius: 8px;
+      color: var(--green);
+      background: var(--green-soft);
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--text);
+      background: #0c100c;
+      font: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--green);
+    }
+
+    button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 8px;
+      color: #020602;
+      background: var(--green);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Footer: Closing line. */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer span {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    /* Reveal animation: JavaScript adds the visible class while scrolling. */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive: Makes the portfolio work on phones. */
+    @media (max-width: 900px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 14px 18px;
+      }
+
+      .hero,
+      .section-head,
+      .about-grid,
+      .contact-grid,
+      .college-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .portrait-panel img,
+      .portrait-fallback {
+        height: 460px;
+        min-height: 460px;
+      }
+
+      .interest-card.large,
+      .interest-card.medium,
+      .story-gallery {
+        grid-column: span 12;
+      }
+
+      .story-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      nav {
+        padding: 14px 18px;
+      }
+
+      .nav-links a {
+        font-size: 0.7rem;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .hero {
+        padding-top: 128px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .timeline-card,
+      .contact-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVIGATION SECTION START: Paste new nav links here if you add more sections. -->
+  <nav>
+    <a class="nav-logo" href="#home">SG.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <!-- NAVIGATION SECTION END -->
+
+  <main>
+    <!-- HERO SECTION START: Main introduction at the top of the website. -->
+    <section class="hero container" id="home">
+      <div>
+        <p class="kicker">MBA Candidate at XIM Bhubaneswar</p>
+        <h1>Saptarshi <span class="accent">Goswami.</span></h1>
+        <p class="hero-copy">
+          From mechanical engineering to management, from Dwarka to new campuses, from cricket fields to open roads.
+          I am building a life around curiosity, leadership, movement, and stories worth remembering.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#about">Know My Story</a>
+          <a class="btn btn-outline" href="mailto:saptarshigoswami1@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <div class="portrait-panel">
+        <!-- Save your personal photo as profile.jpg in the same folder as index.html. -->
+        <img src="profile.jpg" alt="Portrait of Saptarshi Goswami" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <div class="portrait-fallback" style="display: none;">
+          Add your photo here by saving it as <strong>profile.jpg</strong> beside index.html.
+        </div>
+        <div class="portrait-caption">
+          <strong>Saptarshi Goswami</strong>
+          <span>Dwarka, New Delhi | Mechanical Engineer | MBA student</span>
+        </div>
+      </div>
+    </section>
+    <!-- HERO SECTION END -->
+
+    <!-- ABOUT ME SECTION START: Paste or edit your About Me content in this section. -->
+    <section class="container reveal" id="about">
+      <div class="section-head">
+        <div>
+          <p class="kicker">About Me</p>
+          <h2>A Delhi boy with an engineer's mind and a manager's lens.</h2>
+        </div>
+        <p>
+          I am Saptarshi Goswami from Dwarka, New Delhi. My journey has moved through classrooms,
+          workshops, teams, cricket grounds, and now business school.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <!-- Save your second personal/about photo as about-me.jpg in the same folder as index.html. -->
+          <img src="about-me.jpg" alt="Saptarshi Goswami" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="about-image-fallback">
+            Save your About Me photo as <strong>about-me.jpg</strong> in the same folder as index.html.
+          </div>
+          <div>
+            <h3>Who I Am</h3>
+            <p>
+              I like understanding how things work, how people work together, and how small decisions create big outcomes.
+              That is why my path from mechanical engineering to MBA feels natural to me.
+            </p>
+          </div>
+          <div class="identity-tags">
+            <span class="tag">Dwarka, New Delhi</span>
+            <span class="tag">Mechanical Engineering</span>
+            <span class="tag">MBA Student</span>
+            <span class="tag">Cricket Captain</span>
+          </div>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <span>Schooling</span>
+              <h3>Basava International School</h3>
+              <p>Built my foundation in academics, discipline, friendships, and early confidence.</p>
+            </div>
+
+            <div class="timeline-item">
+              <span>B.Tech</span>
+              <h3>BML Munjal University</h3>
+              <p>Completed Mechanical Engineering and learned problem-solving, systems thinking, and practical engineering discipline.</p>
+            </div>
+
+            <div class="timeline-item">
+              <span>Internship</span>
+              <h3>IPL Tech Electric | Montra Electric</h3>
+              <p>
+                Worked in the Quality Department, checking raw materials for dimensional accuracy
+                and supporting Customer Quality by reviewing and handling customer complaints.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span>Currently</span>
+              <h3>MBA at XIM Bhubaneswar</h3>
+              <p>Now exploring management, business decisions, teamwork, strategy, and leadership in a deeper way.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- COLLEGE EVENTS SECTION START: Add more college competitions or event memories here. -->
+      <div class="college-highlights">
+        <article class="highlight-card">
+          <!-- Save your Fihab Contest photo as college-fihab.jpg in the same folder as index.html. -->
+          <img src="college-fihab.jpg" alt="Fihab Contest reusable hot air balloon project" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="image-fallback">
+            Save your Fihab Contest photo as <strong>college-fihab.jpg</strong>.
+          </div>
+          <div class="highlight-copy">
+            <span>Fihab Contest</span>
+            <h3>Reusable hot air balloon challenge.</h3>
+            <p>
+              My team secured 2nd place in the Fihab Contest, where we had to design and make
+              a reusable hot air balloon with a practical, working approach.
+            </p>
+          </div>
+        </article>
+
+        <article class="highlight-card">
+          <!-- Save your Efficycle photo as college-efficycle.jpg in the same folder as index.html. -->
+          <img src="college-efficycle.jpg" alt="Efficycle one-seater electric car project" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="image-fallback">
+            Save your Efficycle photo as <strong>college-efficycle.jpg</strong>.
+          </div>
+          <div class="highlight-copy">
+            <span>Efficycle Competition</span>
+            <h3>Built a one-seater electric car.</h3>
+            <p>
+              We participated in the Efficycle competition, built a one-seater electric car,
+              passed all tests, and won the Best Aesthetics Award.
+            </p>
+          </div>
+        </article>
+      </div>
+      <!-- COLLEGE EVENTS SECTION END -->
+    </section>
+    <!-- ABOUT ME SECTION END -->
+
+    <!-- SKILLS SECTION START: Simple skill tags that match the portfolio design. -->
+    <section class="container reveal" id="skills">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Skills</p>
+          <h2>What I am building.</h2>
+        </div>
+        <p>
+          My skill set sits between engineering clarity and management thinking.
+          I enjoy work that needs structure, people sense, and execution.
+        </p>
+      </div>
+
+      <div class="skills-wrap">
+        <span class="skill-pill">Business Strategy</span>
+        <span class="skill-pill">Operations</span>
+        <span class="skill-pill">Problem Solving</span>
+        <span class="skill-pill">Team Leadership</span>
+        <span class="skill-pill">Market Research</span>
+        <span class="skill-pill">Data Analytics</span>
+        <span class="skill-pill">Event Coordination</span>
+        <span class="skill-pill">Communication</span>
+      </div>
+    </section>
+    <!-- SKILLS SECTION END -->
+
+    <!-- INTERESTS SECTION START: Paste hobby cards, photos, or captions here. -->
+    <section class="container reveal" id="interests">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Interests & Hobbies</p>
+          <h2>The parts of me beyond academics.</h2>
+        </div>
+        <p>
+          Cricket gives me leadership, biking gives me freedom, photography gives me attention,
+          and movies give me stories to carry around.
+        </p>
+      </div>
+
+      <div class="interests-layout">
+        <article class="interest-card large">
+          <!-- Save your cricket photo as cricket.jpg in the same folder as index.html. -->
+          <img src="cricket.jpg" alt="Saptarshi Goswami playing cricket" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="image-fallback">
+            Save the cricket photo you sent as <strong>cricket.jpg</strong> in the same folder as index.html.
+          </div>
+          <div class="interest-content">
+            <span>Cricket</span>
+            <h3>Captaincy, pressure, and the chase.</h3>
+            <p>
+              I have played many inter-college and intra-college cricket tournaments.
+              I led Munjal Tigers to the final in the intra-college BPL tournament and led Spartans to a title win in the Quads.
+            </p>
+            <div class="caption">Playing a captaincy innings.</div>
+          </div>
+        </article>
+
+        <!-- CRICKET EXTRA PHOTOS START: Add more cricket photos by copying one story-tile. -->
+        <div class="story-gallery">
+          <article class="story-tile">
+            <!-- Save a Munjal Tigers/BPL photo as cricket-bpl.jpg. -->
+            <img src="cricket-bpl.jpg" alt="Munjal Tigers cricket tournament moment" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="image-fallback">
+              Save your BPL cricket photo as <strong>cricket-bpl.jpg</strong>.
+            </div>
+            <div class="story-copy">
+              <span>BPL Final Run</span>
+              <h4>Munjal Tigers to the final.</h4>
+              <p>I led Munjal Tigers to the final of the intra-college BPL tournament.</p>
+            </div>
+          </article>
+
+          <article class="story-tile">
+            <!-- Save a Spartans/Quads photo as cricket-quads.jpg. -->
+            <img src="cricket-quads.jpg" alt="Spartans Quads tournament victory" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="image-fallback">
+              Save your Quads cricket photo as <strong>cricket-quads.jpg</strong>.
+            </div>
+            <div class="story-copy">
+              <span>Quads Champions</span>
+              <h4>Spartans to the title.</h4>
+              <p>I led Spartans to victory in the Quads Tournament, one of my proudest cricket memories.</p>
+            </div>
+          </article>
+
+          <article class="story-tile">
+            <!-- Save a Shiv Nadar fest cricket photo as cricket-shiv-nadar.jpg. -->
+            <img src="cricket-shiv-nadar.jpg" alt="Shiv Nadar fest cricket runner-up squad" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="image-fallback">
+              Save your Shiv Nadar fest photo as <strong>cricket-shiv-nadar.jpg</strong>.
+            </div>
+            <div class="story-copy">
+              <span>Fest Cricket</span>
+              <h4>Runner-up squad.</h4>
+              <p>I was part of the runner-up squad in the cricket tournament at the Shiv Nadar fest.</p>
+            </div>
+          </article>
+        </div>
+        <!-- CRICKET EXTRA PHOTOS END -->
+
+        <article class="interest-card large">
+          <!-- Save your bike gang photo as bike-ride.jpg in the same folder as index.html. -->
+          <img src="bike-ride.jpg" alt="Bike ride with friends" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="image-fallback">
+            Save your bike-with-friends photo as <strong>bike-ride.jpg</strong> in the same folder as index.html.
+          </div>
+          <div class="interest-content">
+            <span>Biking</span>
+            <h3>Roads, friends, and future mountain miles.</h3>
+            <p>
+              I love biking and exploring new places. In the next couple of years,
+              I plan to complete Ladakh and Spiti Valley on my bike.
+            </p>
+            <div class="caption">A ride with the gang.</div>
+          </div>
+        </article>
+
+        <!-- BIKING EXTRA PHOTOS START: Add more biking photos by copying one story-tile. -->
+        <div class="story-gallery">
+          <article class="story-tile">
+            <!-- Save your Delhi-Amritsar ride photo as bike-amritsar.jpg. -->
+            <img src="bike-amritsar.jpg" alt="Delhi to Amritsar bike ride" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="image-fallback">
+              Save your Delhi to Amritsar ride photo as <strong>bike-amritsar.jpg</strong>.
+            </div>
+            <div class="story-copy">
+              <span>Delhi to Amritsar</span>
+              <h4>With a Chandigarh stop.</h4>
+              <p>Rode from Delhi to Amritsar with a stoppage in Chandigarh, exploring good food across both cities.</p>
+            </div>
+          </article>
+
+          <article class="story-tile">
+            <!-- Save your Golden Temple or Chandigarh photo as bike-golden-temple.jpg. -->
+            <img src="bike-golden-temple.jpg" alt="Golden Temple and Rock Garden travel memory" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="image-fallback">
+              Save your Golden Temple or Rock Garden photo as <strong>bike-golden-temple.jpg</strong>.
+            </div>
+            <div class="story-copy">
+              <span>City Stops</span>
+              <h4>Golden Temple and Rock Garden.</h4>
+              <p>The ride became more than distance: food trails, city stops, the Golden Temple, and Chandigarh's Rock Garden.</p>
+            </div>
+          </article>
+
+          <article class="story-tile">
+            <!-- Save your Shimla bike gang photo as bike-shimla.jpg. -->
+            <img src="bike-shimla.jpg" alt="Shimla bike trip with a big bike gang" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="image-fallback">
+              Save your Shimla bike gang photo as <strong>bike-shimla.jpg</strong>.
+            </div>
+            <div class="story-copy">
+              <span>Shimla Ride</span>
+              <h4>Mall Road, Jakhoo, and offroading.</h4>
+              <p>Recently rode to Shimla with a big bike gang, explored Mall Road, visited Jakhoo Temple, and did offroading.</p>
+            </div>
+          </article>
+        </div>
+        <!-- BIKING EXTRA PHOTOS END -->
+
+        <article class="interest-card medium">
+          <!-- Save your photography photo as photography.jpg in the same folder as index.html. -->
+          <img src="photography.jpg" alt="Landscape and street photography moment" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="image-fallback">
+            Save your photography photo as <strong>photography.jpg</strong> in the same folder as index.html.
+          </div>
+          <div class="interest-content">
+            <span>Photography</span>
+            <h3>Street frames and landscapes.</h3>
+            <p>
+              I love clicking street and landscape photos because they make me slow down and notice details.
+            </p>
+          </div>
+        </article>
+
+        <article class="interest-card medium">
+          <!-- Save your movies photo as movies.jpg in the same folder as index.html. -->
+          <img src="movies.jpg" alt="Movies and storytelling" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="image-fallback">
+            Save your movies photo as <strong>movies.jpg</strong> in the same folder as index.html.
+          </div>
+          <div class="interest-content">
+            <span>Movies</span>
+            <h3>Stories after a long day.</h3>
+            <p>
+              I love watching movies because they open new worlds, moods, characters, and conversations.
+            </p>
+          </div>
+        </article>
+
+        <article class="interest-card medium">
+          <!-- Save your personal code photo as personal-code.jpg in the same folder as index.html. -->
+          <img src="personal-code.jpg" alt="Personal code and life philosophy" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="image-fallback">
+            Save your personal code photo as <strong>personal-code.jpg</strong> in the same folder as index.html.
+          </div>
+          <div class="interest-content">
+            <span>Personal Code</span>
+            <h3>Lead calmly. Move fully. Notice deeply.</h3>
+            <p>
+              That is the thread I see across cricket, biking, photography, management, and everything I am learning.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- INTERESTS SECTION END -->
+
+    <!-- CONTACT SECTION START: Edit your email and form here. -->
+    <section class="container reveal" id="contact">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Let's connect.</h2>
+        </div>
+        <p>
+          Reach out for conversations about MBA life, business ideas, cricket, bikes,
+          photography, internships, or collaboration.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>Direct Email</h3>
+          <p>The fastest way to reach me is through email.</p>
+          <a class="email-link" href="mailto:saptarshigoswami1@gmail.com">saptarshigoswami1@gmail.com</a>
+        </article>
+
+        <article class="contact-card">
+          <h3>Send a Message</h3>
+          <p class="form-note">This opens your email app with the message details filled in.</p>
+          <form action="mailto:saptarshigoswami1@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Your email" required />
+            <textarea name="message" placeholder="Your message" required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </article>
+      </div>
+    </section>
+    <!-- CONTACT SECTION END -->
+  </main>
+
+  <!-- FOOTER SECTION START: Small closing line. -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <span>Saptarshi Goswami</span>. Built with curiosity, cricket, roads, and green accents.</p>
+    </div>
+  </footer>
+  <!-- FOOTER SECTION END -->
+
+  <script>
+    /* Reveal: Makes sections fade in when they enter the screen. */
+    const revealItems = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    /* Active Nav: Highlights the menu item for the section currently on screen. */
+    const sections = document.querySelectorAll("main section[id]");
+    const links = document.querySelectorAll(".nav-links a");
+
+    function setActiveLink() {
+      let current = "home";
+
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 160) {
+          current = section.id;
+        }
+      });
+
+      links.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+      });
+    }
+
+    window.addEventListener("scroll", setActiveLink);
+    setActiveLink();
+  </script>
+</body>
+</html>
